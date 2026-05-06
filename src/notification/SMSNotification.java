@@ -1,15 +1,10 @@
 package notification;
+import model.NotificationModel;
 
 public class SMSNotification implements Notification{
-    private NotificationModel data;
-
-    public SMSNotification(NotificationModel data){
-        this.data = data;
-    }
-
-    public NotificationModel getData(){ return data; }
-
-    public void send(){
-        notificationQueue.add(data);
+    @Override
+    public void send(NotificationModel model){
+        System.out.println("Sending SMS to " + model.getRecipient() +
+                " | Message: " + model.getMsg());
     }
 }

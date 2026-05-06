@@ -6,15 +6,18 @@ import service.*;
 
 public class Main{
     public static void main(String[] args){
-        String msg = "Hey there! I'm using whatsapp!";
-        String recipient = "Paul";
-        Channel channel = WHATSAPP;
-        Priority priority = HIGH;
+        NotificationModel model = new NotificationModel(
+                "Hey there! I'm using WhatsApp!",
+                "Paul",
+                Channel.EMAIL,
+                Priority.HIGH
+        );
+        
+        Notification notification = new EmailNotification();  // change here
+        Logger logger = new NotificationLogger();
 
-        NotificationModel model = new NotificationModel(msg, recipient, channel, priority);
-        Notification n1 = new EmailNotification(model);
-        Logger logger = new NotificationLogger(model);
-        NotificationService service = new NotificationService(n1, logger);
+        NotificationService service = new NotificationService(notification, logger);
+
         service.process(model);
     }
 }

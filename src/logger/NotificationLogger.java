@@ -1,24 +1,15 @@
 package logger;
 import model.*;
 
-public NotificationLogger implements Logger{
-    NotificationModel data;
+public class NotificationLogger implements Logger{
+    @Override
+    public void log(NotificationModel model){
+        String prefix = model.getPriority() == Priority.HIGH ? "URGENT: " : "";
 
-    public NotificationLogger(NotificationModel data){
-        this.data = data;
-    }
-
-    public void log(){
-        while(!pq.isEmpty()){
-            NotificationModel data = pq.poll();
-            logHelper(data);
-        }
-    }
-
-    private void logHelper(NotificationModel data){
-        System.out.println("PRIORITY : " + data.priority + "." + 
-                           " Received Message : " + data.msg + 
-                           " through " + channel + 
-                           " Signed by " + recipient);
+        System.out.println(prefix +
+                "Logged Notification → " +
+                "Channel: " + model.getChannel() +
+                ", Recipient: " + model.getRecipient() +
+                ", Message: " + model.getMsg());
     }
 }

@@ -1,19 +1,21 @@
 package service;
-import model.*;
+import notification.Notification;
+import logger.Logger;
+import model.NotificationModel;
 
 public class NotificationService{
-    NotificationModel model;
+    Notification notification;
     Logger logger;
 
-    public NotificationService(NotificationModel model, Logger logger){
-        this.model = model;
+    public NotificationService(Notification notification, Logger logger){
+        this.notification = notification;
         this.logger = logger;
     }
 
-    public process(NotificationModel model){
+    public void process(NotificationModel model){
         System.out.println("Processing notification...");
-        Logger logger = new NotificationLogger(model);
-        logger.log();
+        notification.send(model);
+        logger.log(model);
         System.out.println("Processing Complete");
     }
 }

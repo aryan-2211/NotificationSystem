@@ -1,5 +1,6 @@
 package notification;
+import model.NotificationModel;
 
 public interface Notification {
-    void send();
+    void send(NotificationModel model);
 }

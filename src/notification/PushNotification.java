@@ -1,15 +1,10 @@
 package notification;
+import model.NotificationModel;
 
 public class PushNotification implements Notification{
-    private NotificationModel data;
-
-    public PushNotification(NotificationModel data){
-        this.data = data;
-    }
-
-    public NotificationModel getData(){ return data; }
-
-    public void send(){
-        notificationQueue.add(data);
+    @Override
+    public void send(NotificationModel model){
+        System.out.println("Sending PUSH notification to " + model.getRecipient() +
+                " | Message: " + model.getMsg());
     }
 }

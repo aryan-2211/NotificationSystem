@@ -2,15 +2,8 @@ package notification;
 import model.*;
 
 public class EmailNotification implements Notification{
-    private NotificationModel data;
-
-    public EmailNotification(NotificationModel data){
-        this.data = data;
-    }
-
-    public NotificationModel getData(){ return data; }
-
-    public void send(){
-        notificationQueue.add(data);
+    @Override
+    public void send(NotificationModel model){
+        System.out.println("Sending EMAIL to " + model.getRecipient() + " | Message: " + model.getMsg());
     }
 }
